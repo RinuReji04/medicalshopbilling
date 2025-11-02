@@ -1,0 +1,58 @@
+{% extends 'dealer/base.html' %}
+{% block header %}
+
+{% load static %}
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+
+<div class="bs-docs-example">
+    <table class="table">
+        <thead>
+            <tr>
+               
+                
+                <th>Medicine Name</th>
+                
+                <th>Status </th>
+                <th>Quantity Needed </th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+               
+                <td>
+                    {{i.1}}
+                </td>
+              
+                <td>
+                    {{i.4}}
+                </td>
+                <td>
+                    {{i.6}}
+                </td>
+               <td>
+                   <a href="/dealerviewdemand?demandid={{i.0}}">Update</a>
+               </td>
+               
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+{% endblock %}

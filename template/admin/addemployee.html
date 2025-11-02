@@ -1,0 +1,107 @@
+{% extends 'admin/base.html' %}
+{% block header %}
+
+{% load static %}
+
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+<div class="donate">
+	<div class="container">
+		<div class="donate-main">
+			<div class="col-md-8 donate-right">
+				<div class="donate-top">
+					<center>
+						<h3>SignIn</h3>
+					</center>
+					<form method="post">
+						{% csrf_token %}
+						<div>
+							<span> Name<label>:</label></span>
+							<input required type="text" pattern="[a-z A-Z]+" placeholder="Enter your Name.." name="name">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Email<label>:</label></span>
+							<input required type="email" placeholder="Enter your Email" name="email">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Address<label>:</label></span>
+							<input required type="text" placeholder="Enter your Address" name="address">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span><label>Phone Number:</label></span>
+							<input required type="number" pattern="[0-9]{10}" maxlength="10" minlength="10" placeholder="Enter your Phone Number" name="phoneno">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Experience<label>:</label></span>
+							<input required type="text" pattern="[0-9]+" placeholder="Enter your Experience" name="experience">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Salary<label>:</label></span>
+							<input required type="text" placeholder="Enter your Salary" pattern="[0-9]+" name="salary">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Password<label>:</label></span>
+							<input required type="password" placeholder="Enter your Password" name="password">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>District<label>:</label></span>
+							<select name="district">
+								<option value="Alappuzha">Alappuzha</option>
+								<option value="Ernakulam">Ernakulam</option>
+								<option value="Idukki">Idukki</option>
+								<option value="Kannur">Kannur</option>
+								<option value="Kasaragod">Kasaragod</option>
+								<option value="Kollam">Kollam</option>
+								<option value="Kottayam">Kottayam</option>
+								<option value="Kozhikode">Kozhikode</option>
+								<option value="Malappuram">Malappuram</option>
+								<option value="Palakkad">Palakkad</option>
+								<option value="Pathanamthitta">Pathanamthitta</option>
+								<option value="Thiruvananthapuram">Thiruvananthapuram</option>
+								<option value="Thrissur">Thrissur</option>
+								<option value="Wayanad">Wayanad</option>
+							</select>
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Confirm Password<label>:</label></span>
+							<input required type="password" placeholder="Confirm your Password" name="cpassword">
+						</div>
+						<div class="clearfix"> </div>
+
+						<input required type="submit" value="Submit">
+
+					</form>
+				</div>
+				<div class="clearfix"> </div>
+			</div>
+			<div class="col-md-4 donate-door-boy">
+				<img src="{% static 'images/door-img.png' %}" />
+			</div>
+			<div class="clearfix"> </div>
+		</div>
+	</div>
+</div>
+
+
+{% endblock %}

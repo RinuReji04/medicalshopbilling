@@ -1,0 +1,48 @@
+{% extends 'user/base.html' %}
+{% block header %}
+
+{% load static %}
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+<center>
+<div >
+    <table  >
+        <thead>
+            <tr>
+               
+                
+                <th>Name</th> <td>{{i.2}}</td></tr>
+                <th>Email</th> <td>{{i.3}}</td></tr>
+                <th>Phone Number </th> <td>{{i.4}}</td></tr>
+                <th>Date </th> <td>{{i.10}}</td></tr>
+                <th>Quantity </th> <td>{{i.8}}</td></tr>
+                <th>product </th> <td>{{i.19}}</td></tr>
+                <th>Total  </th> <td>{{i.17}}</td></tr>
+                <th>Status  </th> <td>{{i.9}}</td></tr>
+            <tr><td><input type="submit"  value="print" name="print" onclick="window.print()"></td></tr>
+        </thead>
+       
+                
+            </tr>
+           
+        </tbody>
+    </table>
+</center>
+</div>
+<script>
+    print
+</script>
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+
+{% extends 'admin/base.html' %}
+{% block header %}
+
+{% load static %}
+
+
+<br>
+<br>
+<br>
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% for i in data %}
+<div class="card">
+    <img src="{% static 'images/img_avatar.jpg' %}" alt="Avatar" style="width:100%">
+    <div class="container">
+      <h4><b>{{i.1}}</b></h4> 
+      <p>{{i.2}}</p> 
+      <p>{{i.3}}</p> 
+      <p>{{i.4}}</p> 
+      <p>{{i.5}}</p>
+      <p>FEEDBACK:</p> 
+      <p>{{i.7}}</p> 
+      <button class="b1"><a href="/adminreplyfeedback?id={{i.6}}">Add Reply</a></button>
+     
+    </div>
+  </div>  
+{% endfor %}
+  <br>
+<br>
+<br>
+{% endblock %}

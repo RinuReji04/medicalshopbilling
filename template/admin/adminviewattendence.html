@@ -1,0 +1,70 @@
+{% extends 'admin/base.html' %}
+{% block header %}
+
+{% load static %}
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+
+<div class="bs-docs-example">
+    <table class="table">
+        <thead>
+            <tr>
+               
+                
+                <th>Name</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Phone Number </th>
+                <th>Date </th>
+                <th>Login Time </th>
+                <th>Log Out Time </th>
+                
+           
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+               
+                <td>
+                    {{i.5}}
+                </td> <td>
+                    {{i.6}}
+                </td>
+                <td>
+                    {{i.7}}
+                </td>
+                <td>
+                    {{i.8}}
+                </td>
+                <td>
+                    {{i.4}}
+                </td>
+                <td>
+                    {{i.2}}
+                </td>
+                <td>
+                    {{i.3}}
+                </td>
+              
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+{% endblock %}

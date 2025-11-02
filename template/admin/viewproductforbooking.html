@@ -1,0 +1,64 @@
+
+{% extends 'admin/base.html' %}
+{% block header %}
+{% load static %}
+
+
+<!--/banner-->
+<div class="parts">
+ <div class="container">
+   <form style="align-items:center;margin-left: 700px;display: inline-block;"  method="post">
+    {% csrf_token %}
+     <input type="text" style="display: inline" name="search">
+     <input type="submit" style="display: inline;background-size: 10px; background-image: url('D:/PYTHON-PROJECTS-2022/medicalshopbilling/search.png');"  value="search">
+   </form>
+   <h2>PRODUCTS</h2>
+   <div class="bike-parts-sec">
+   <div class="bike-parts acces">
+     <div class="top">
+       <ul>
+         <li><a href="index.html">home</a></li>
+         <li><a href="#"> / </a></li>
+         <li><a href="#">parts</a></li>
+       </ul>				 
+     </div>
+     <div class="bike-apparels">
+       <div class="parts1">
+         {% for i in data %}
+         <a href="single.html"><div class="part-sec">					 
+           <img src="../static{{i.5}}" alt=""/>
+           <div class="part-info">
+             <a href="#"><h5>{{i.1}}<span>{{i.6}}</span></h5></a>
+             <a class="add-cart" href="/adminquickview?id={{i.0}}">Quick View</a>
+             <a class="qck" href="/adminaddtocart?id={{i.0}}">Add To Cart</a>
+           </div>
+         </div></a>
+         {% endfor %}
+        
+       </div>
+       
+     </div>
+   </div>
+   
+ 
+   
+   <div class="clearfix"></div>
+   </div>
+  </div>
+</div>
+
+
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<input type="text" name="" id="">
+<input type="submit">
+<br>
+
+  <br>
+<br>
+<br>
+{% endblock %}

@@ -1,0 +1,35 @@
+
+{% extends 'admin/base.html' %}
+{% block header %}
+{% load static %}
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+{% if data %}
+{% for i in data %}
+<div class="card">
+    <img src="../static{{i.5}}" alt="Avatar" style="width:100%">
+    <div class="container">
+      <h4><b>{{i.1}}</b></h4> 
+      <p><b>Quantity:</b>{{i.3}}</p> 
+      <p><b>Description:</b>{{i.4}}</p> 
+     <p><b>Price </b>:{{i.6}}</p> 
+      <button class="b1"><a href="/addtooutofstock?id={{i.0}}">Add To verification</a></button>
+      <button class="b1"><a href="/admindeleteproduct?id={{i.0}}">Delete</a></button>
+      <br>
+    </div>
+  </div>  
+{% endfor %}
+  <br>
+<br>
+<br>
+
+{% else %}
+<center>
+<img src="{% static 'images/nodata.jpg' %}" />
+</center>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'admin/base.html' %}
+{% block header %}
+
+{% load static %}
+
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+<div class="donate">
+	<div class="container">
+		<div class="donate-main">
+			<div class="col-md-8 donate-right">
+				<div class="donate-top">
+					<center>
+						<h3>Add Product</h3>
+					</center>
+					<form method="post" enctype="multipart/form-data">
+						{% csrf_token %}
+						<div>
+							<span> Product Name<label>:</label></span>
+							<input type="text" value="{{data.1}}" placeholder="Enter Product Name.." name="productname">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Quantity<label>:</label></span>
+							<input type="text" placeholder="Enter Product Quantity" value="{{data.3}}" name="quantity">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Description<label>:</label></span>
+							<input type="text" placeholder="Enter Product Description" value="{{data.4}}" name="description">
+						</div>
+						<div class="clearfix"> </div>
+
+						<div>
+							<span>Price<label>:</label></span>
+							<input type="text" placeholder="Enter Prodct Price" value="{{data.6}}" name="price">
+						</div>
+						<div class="clearfix"> </div>
+						<input type="submit" value="Submit">
+
+					</form>
+				</div>
+				<div class="clearfix"> </div>
+			</div>
+			<div class="col-md-4 donate-door-boy">
+				<img src="{% static 'images/door-img.png' %}" />
+			</div>
+			<div class="clearfix"> </div>
+		</div>
+	</div>
+</div>
+
+
+{% endblock %}

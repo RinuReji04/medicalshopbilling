@@ -1,0 +1,130 @@
+
+{% extends 'employee/base.html' %}
+
+{% block header %}
+{% load static %}
+
+
+<script src="{% static 'js/responsiveslides.min.js' %}"></script>
+<script>  
+    $(function () {
+      $("#slider").responsiveSlides({
+      	auto: false,
+      	nav: true,
+      	speed: 500,
+        namespace: "callbacks",
+        pager: true,
+      });
+    });
+  </script>
+
+{% if msg %}
+<script>
+    alert('{{msg}}')
+</script>
+{% endif %}
+<div class="product">
+    <div class="container">
+        <div class="ctnt-bar cntnt">
+            <div class="content-bar">
+                <div class="single-page">
+                    <div class="product-head">
+                       <a href="index.html">Home</a> <span>::</span>	
+                       </div>
+                    <!--Include the Etalage files-->
+                       <link rel="stylesheet" href="{% static 'css/etalage.css' %}">
+                       <script src="{% static 'js/jquery.etalage.min.js' %}"></script>
+               <script>
+           jQuery(document).ready(function($){
+
+               $('#etalage').etalage({
+                   thumb_image_width: 400,
+                   thumb_image_height: 400,
+                   source_image_width: 800,
+                   source_image_height: 1000,
+                   show_hint: true,
+                   click_callback: function(image_anchor, instance_id){
+                       alert('Callback example:\nYou clicked on an image with the anchor: "'+image_anchor+'"\n(in Etalage instance: "'+instance_id+'")');
+                   }
+               });
+
+           });
+       </script>
+                       <!--//details-product-slider-->
+                    <div class="details-left-slider">
+                        <div class="grid images_3_of_2">
+                         <ul id="etalage">
+                           <li>
+                               <a href="optionallink.html">
+                                   <img class="etalage_thumb_image" src="../static{{i.5}}" class="img-responsive" />
+                                   <img class="etalage_source_image" src="../static{{i.5}}" class="img-responsive" title="" />
+                               </a>
+                           </li>
+                           <li>
+                               <img class="etalage_thumb_image" src="../static{{i.5}}" class="img-responsive" />
+                               <img class="etalage_source_image" src="../static{{i.5}}" class="img-responsive" title="" />
+                           </li>
+                           <li>
+                               <img class="etalage_thumb_image" src="../static{{i.5}}" class="img-responsive"  />
+                               <img class="etalage_source_image" src="../static{{i.5}}"class="img-responsive"  />
+                           </li>
+                           <li>
+                               <img class="etalage_thumb_image" src="../static{{i.5}}" class="img-responsive"  />
+                               <img class="etalage_source_image" src="../static{{i.5}}"class="img-responsive"  />
+                           </li>
+                       </ul>
+                       </div>
+                    </div>
+                    <div class="details-left-info">
+                           <h3>{{i.1}}</h3>
+                              
+                           <h4>Category:{{i.2}}</h4>
+                           <h4>Quantity:{{i.3}}</h4>
+                           <h4>Description:{{i.4}}</h4>
+                           <h4>Quantity:{{i.3}}</h4>
+                           <h4>Exp.Date:{{i.8}}</h4>
+                           <h4>Rack No:{{i.11}}</h4>
+                           <h4>Rack Type:{{i.12}}</h4>
+                           <h4>Position:{{i.13}}</h4>
+
+
+
+                           <p><label>$</label> {{i.6}} </p>
+                           <p class="size">quantity::</p>
+                           
+                           <form method="post">
+                            {% csrf_token %} 
+<input type="text" value="1" name="quantity">
+<div class="donate">
+	<div class="container">
+		<div class="donate-main">
+			<div class="col-md-8 donate-right">
+				<div class="donate-top">
+                           <div class="btn_form">
+                               
+                             <input type="submit" value="ADD TO CART" style="border: none;"> 
+                           </div>
+                           </div>
+                           </div>
+                           </div>
+                        </div>
+                        </div>
+                           
+                        </form>
+                           
+                    <div class="clearfix"></div>				 	
+                 </div>
+             </div>
+         </div>
+        	
+    </div>
+</div>
+
+
+
+
+
+
+
+
+{% endblock %}

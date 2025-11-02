@@ -1,0 +1,161 @@
+
+{% extends 'admin/base.html' %}
+{% block header %}
+{% load static %}
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+<style>
+	#customers {
+	  font-family: Arial, Helvetica, sans-serif;
+	  border-collapse: collapse;
+	  width: auto;
+	  margin: auto;
+	}
+	
+	#customers td, #customers th {
+	  border: 1px solid #ddd;
+	  padding: 8px;
+	}
+	
+	#customers tr:nth-child(even){background-color: #f2f2f2;}
+	
+	#customers tr:hover {background-color: #ddd;}
+	
+	#customers th {
+	  padding-top: 12px;
+	  padding-bottom: 12px;
+	  text-align: left;
+	  background-color: #04AA6D;
+	  color: white;
+	}
+	</style>
+	{% if totalamount %}
+<table id="customers">
+	<tr>
+		<th>
+			Name
+		</th>
+		<!-- <th>
+			Quantity
+		</th> -->
+		<th>
+			Description
+		</th>
+		<th>
+			Price
+		</th>
+		<th>
+			Quantity
+		</th>
+		<th>
+			Amount
+		</th>
+		<th>
+			Delete
+		</th>
+	</tr>
+
+<!-- {{data}} -->
+{% for i in data %}
+<tr>
+      <td><b>{{i.1}}</b></td> 
+      <!-- <td>{{i.3}}</td>  -->
+      <td>{{i.4}}</td> 
+     <td>{{i.6}}</td> 
+     <td>{{i.12}}</td> 
+     <td>{{i.16}}</td> 	
+     
+     <td> <button class="b1"><a href="/admindeletefromcart?id={{i.10}}">Delete</a></button></td>
+	</tr> 
+{% endfor %}
+  <br>
+  <td>
+	  {% if totalamount %}
+	 total Amount: {{totalamount}}
+	 {% endif %}
+	  </td><td>
+	  <button type="submit" value="print"  onclick="fin()">PRINT</button>
+	  <script>
+		  function fin()
+		  {
+		  window.print()
+		  }
+	  </script>
+  </td>
+</table>
+<br>
+<br>
+<div class="donate">
+	<div class="container">
+		<div class="donate-main">
+			<div class="col-md-8 donate-right">
+				<div class="donate-top">
+					<center>
+						<h3></h3>
+					</center>
+					<form method="post">
+						{% csrf_token %}
+						<!-- <div>
+							<span> Prescription<label>:</label></span>
+							<input type="file" placeholder="Enter your prescription.." name="prescription">
+						</div>
+						<div class="clearfix"> </div> -->
+						<div>
+							<span> Name<label>:</label></span>
+							<input type="text" placeholder="Enter your Name.." name="name">
+						</div>
+						<div class="clearfix"> </div>
+						<div>
+							<span>Address<label>:</label></span>
+							<input type="text" placeholder="Enter your Address" name="address">
+						</div>
+						<div class="clearfix"> </div>
+            <div>
+							<span>Pin Code<label>:</label></span>
+							<input type="text" placeholder="Enter your Pin Code" name="pincode">
+						</div>
+						<div class="clearfix"> </div>
+
+            <div>
+							<span>Post Office<label>:</label></span>
+							<input type="text" placeholder="Enter your Post Office" name="post">
+						</div>
+						<div class="clearfix"> </div>
+            <div>
+							<span>Land Mark<label>:</label></span>
+							<input type="text" placeholder="Enter your LandMark" name="landmark">
+						</div>
+						<div class="clearfix"> </div>
+						<div>
+							<span><label>Phone Number:</label></span>
+							<input type="number" placeholder="Enter your Phone Number" name="phoneno">
+						</div>
+						<div class="clearfix"> </div>
+						<input type="submit" value="Submit">
+
+					</form>
+				</div>
+				<div class="clearfix"> </div>
+			</div>
+		
+			<div class="col-md-4 donate-door-boy">
+				<img src="{% static 'images/door-img.png' %}" />
+			</div>
+			<div class="clearfix"> </div>
+		</div>
+	</div>
+</div>
+{% else %} 
+<center>
+<div >
+	<img src="{% static 'images/nodata.jpg' %}" />
+</div>
+</center>
+{% endif %}
+</div>
+
+{% endblock %}

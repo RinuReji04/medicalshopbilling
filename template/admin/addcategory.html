@@ -1,0 +1,44 @@
+{% extends 'admin/base.html' %}
+{% block header %}
+
+{% load static %}
+
+
+
+<br>
+<br>
+<br>
+<div class="donate">
+	<div class="container">
+		<div class="donate-main">
+			<div class="col-md-8 donate-right">
+				<div class="donate-top">
+					<center>
+						<h3>Add Category</h3>
+					</center>
+					<form method="post">
+						{% csrf_token %}
+						<div>
+							<span> Category<label>:</label></span>
+							<input type="text" placeholder="Enter your Category.." name="category">
+						</div>
+						<div class="clearfix"> </div>
+
+						<input type="submit" value="Submit">
+
+					</form>
+				</div>
+				<div class="clearfix"> </div>
+			</div>
+			<div class="col-md-4 donate-door-boy">
+				<img src="{% static 'images/door-img.png' %}" />
+			</div>
+			<div class="clearfix"> </div>
+		</div>
+	</div>
+</div>
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endblock %}

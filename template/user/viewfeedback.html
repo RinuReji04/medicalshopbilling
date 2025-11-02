@@ -1,0 +1,47 @@
+
+{% extends 'user/base.html' %}
+{% block header %}
+
+{% load static %}
+<div class="bs-docs-example">
+    <table class="table">
+<table class="table" id="customers">
+	<tr>
+		<th>
+			Name
+		</th>
+		<th>
+			Email
+		</th>
+		<th>
+			Address
+		</th>
+		<th>
+			Phone number
+		</th>
+	
+		<th>
+			feedback
+		</th>
+		<th>
+			reply
+		</th>
+	</tr>
+
+<!-- {{data}} -->
+{% for i in data %}
+<tr>
+      <td><b>{{i.1}}</b></td> 
+      <td>{{i.2}}</td> 
+      <td>{{i.3}}</td> 
+     <td>{{i.4}}</td> 
+     <td>{{i.7}}</td> 
+     <td>{{i.9}}</td> 	
+     
+	</tr> 
+{% endfor %}
+  <br>
+  
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'admin/base.html' %}
+{% block header %}
+
+{% load static %}
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+
+<div class="bs-docs-example">
+    <table class="table">
+        <thead>
+            <tr>
+               
+                
+                <th>Medicine Name</th>
+                <th>Customer Name</th>
+                <th>Phone Number </th>
+                <th>Status </th>
+                <th>Action </th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+               
+                <td>
+                    {{i.1}}
+                </td>
+                <td>
+                    {{i.2}}
+                </td>
+                <td>
+                    {{i.3}}
+                </td>
+                <td>
+                    {{i.4}}
+                </td>
+               
+                <td>
+                   <a href="/adminnotifydealer?demandidid={{i.0}}">Add Dealer</a>
+                </td>
+               
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+{% endblock %}

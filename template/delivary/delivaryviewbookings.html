@@ -1,0 +1,80 @@
+{% extends 'delivary/base.html' %}
+{% block header %}
+
+{% load static %}
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+
+<div class="bs-docs-example">
+    <table class="table">
+        <thead>
+            <tr>
+               
+                
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone Number </th>
+                <th>Date </th>
+                <th>Quantity </th>
+                <th>product </th>
+                <th>Total  </th>
+                <th>Status  </th>
+            <th>
+                Delete
+            </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+               
+                <td>
+                    {{i.2}}
+                </td>
+                <td>
+                    {{i.3}}
+                </td>
+                <td>
+                    {{i.4}}
+                </td>
+                <td>
+                    {{i.10}}
+                </td>
+                <td>
+                    {{i.8}}
+                </td>
+                <td>
+                    {{i.19}}
+                </td>
+                <td>
+                    {{i.17}}
+                </td>
+                <td>
+                  {{i.9}} 
+                </td>
+                
+                <td>
+                    <a href="/delivaryapprovebooking?bid={{i.6}}&cid={{i.8}}">Approve</a>
+                 </td>
+               
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+{% endblock %}

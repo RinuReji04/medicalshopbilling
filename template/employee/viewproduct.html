@@ -1,0 +1,32 @@
+{% extends 'employee/base.html' %}
+
+{% block header %}
+
+{% if msg %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+<br>
+<br>
+<br>
+{% for i in data %}
+<div class="card">
+    <img src="../static{{i.5}}" alt="Avatar" style="width:100%">
+    <div class="container">
+      <h4><b>{{i.1}}</b></h4> 
+      <p><b>Quantity:</b>{{i.3}}</p> 
+      <p><b>Description:</b>{{i.4}}</p> 
+     <p><b>Price </b>:{{i.6}}</p> 
+     <p><b>Exp.Date </b>:{{i.8}}</p> 
+     <p><b>Rack No </b>:{{i.10}}</p> 
+     <p><b>Rack Type </b>:{{i.11}}</p> 
+     <p><b>Position </b>:{{i.12}}</p> 
+      <button class="b1"><a href="/employeeupdateproduct?id={{i.0}}">Update</a></button>
+      <button class="b1"><a href="/employeeupdateproduct?id={{i.0}}">Delete</a></button>
+      <br>
+    </div>
+  </div>  
+{% endfor %}
+  <br>
+<br>
+<br>
+{% endblock %}
